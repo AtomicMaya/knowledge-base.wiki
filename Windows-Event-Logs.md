@@ -1,5 +1,7 @@
 # Windows Event Logs
 
+For this box I used Remmina on Kali Linux while connected to the TryHackMe VPN.
+
 ## Task 1
 
 ### Question 1
