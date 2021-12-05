@@ -69,13 +69,69 @@ Answer: `Pipeline Execution Details`
 
 ## Task 3
 
-### Question 
-### Question 
-### Question 
-### Question 
-### Question 
-### Question 
-### Question 
+### Question 1
+
+How many log names are in the machine? 
+
+`wevtutil.exe el | Measure-Object`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/windows_event_logs/3.1.png?raw=true)
+
+Answer: 1071
+
+### Question 2
+
+What is the definition for the query-events command?
+
+`wevtutil.exe qe /?`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/windows_event_logs/3.2.png?raw=true)
+
+Answer: `Read events from an event log, log file or using structured query.`
+
+### Question 3
+
+What option would you use to provide a path to a log file?
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/windows_event_logs/3.3.png?raw=true)
+
+Answer: `/lf:true`
+
+### Question 4
+
+What is the VALUE for /q?
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/windows_event_logs/3.4.png?raw=true)
+
+Answer: `XPATH query`
+
+### Question 5
+
+The questions below are based on this command: `wevtutil qe Application /c:3 /rd:true /f:text`
+
+Answer: `No answer needed`
+
+### Question 6
+
+What is the log name?
+
+Answer: From the query, the log name is `Application`
+
+### Question 7
+
+What is the /rd option for?
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/windows_event_logs/3.7.png?raw=true)
+
+Answer: `Event read direction`
+
+### Question 8
+
+What is the /c option for?
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/windows_event_logs/3.8.png?raw=true)
+
+Answer: `Maximum number of events to read`
 
 ## Task 4
 
