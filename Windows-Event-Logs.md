@@ -318,3 +318,11 @@ Answer: `S-1-5-32-544`
 ### Question 9
 
 Answer: `4799`
+
+## Task 8
+
+### Question 1
+
+Hope you enjoyed this room and learned a thing or two.
+
+Answer: `No answer needed`
