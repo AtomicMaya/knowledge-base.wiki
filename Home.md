@@ -1,3 +1,3 @@
 Welcome to the knowledge-base wiki!
 
-- [Windows Event Logs](writeups/windows-event-logs)
+- [Windows Event Logs](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Windows-Event-Logs)
