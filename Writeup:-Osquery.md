@@ -2,6 +2,8 @@
 
 For this box I used Remmina on Kali Linux while connected to the TryHackMe VPN.
 
+Link: [Splunk Osquery on TryHackMe](https://tryhackme.com/room/osqueryf8)
+
 ## Task 1
 
 ### Question 1
