@@ -1,6 +1,6 @@
 # Splunk 2
 
-For this box I used the browser based attack box.
+For this box I used the browser based attack box for tasks 3 and 4, and later my Kali VM for tasks 5 and 6.
 
 Link: [Splunk 2 Room on TryHackMe](https://tryhackme.com/room/splunk2gcd5)
 
@@ -215,12 +215,107 @@ Answer: `kIagerfield`
 ## Task 5
 
 ### Question 1
+
+Mallory's critical PowerPoint presentation on her MacBook gets encrypted by ransomware on August 18. What is the name of this file after it was encrypted?
+
+First, we look for devices that Mallory may own, so we perform the following search: `index="botsv2" mallory`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.1-1.png?raw=true)
+
+This produces a ton of results, but also gives us `MACLORY-AIR13`, which corresponds to a MacBook Air, and is a fun pun on the name Mallory. Moving on.
+
+We can then look for PowerPoint files (which used to end in `.ppt` and now usually end in `.pptx`) on this host.
+
+The command for that would be `index="botsv2" host="MACLORY-AIR13" (*.ppt OR *.pptx)`
+
+Note: Whilst many strings are not considered case sensitive in Splunk, `OR` definitely is.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.1-2.png?raw=true)
+
+Answer: `Frothly_marketing_campaign_Q317.pptx.crypt`
+
 ### Question 2
+
+There is a Games of Thrones movie file that was encrypted as well. What season and episode is it? 
+
+For this question we can look at any file that would end with the `.crypt` extension with the `index="botsv2" host="MACLORY-AIR13" (*.crypt)` search query.
+
+This however yields an unsightly 1103 events to filter out.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.2-1.png?raw=true)
+
+We can further filter this by searching for `file_events` (because an encryption usually affects a file in some way, shape or form) using the following query: `index="botsv2" host="MACLORY-AIR13" (*.crypt) name="file_events"`.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.2-2.png?raw=true)
+
+This yields `S7E2`, which in standard series notation is `S07E02`.
+
+Answer: `S07E02`
+
 ### Question 3
+
+Kevin Lagerfield used a USB drive to move malware onto kutekitten, Mallory's personal MacBook. She ran the malware, which obfuscates itself during execution. Provide the vendor name of the USB drive Kevin likely used. Answer Guidance: Use time correlation to identify the USB drive.
+
+`index="botsv2" host="kutekitten" name="file_events"`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.3-1.png?raw=true)
+
+This leads us to this suspicious filename: `Users/mkraeusen/Downloads/Important_HR_INFO_for_mkraeusen`
+
+Looking for it with this query: `index="botsv2" host="kutekitten" \\/Users\\/mkraeusen\\/Downloads\\/Important_HR_INFO_for_mkraeusen` leads us to 
+
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.3-2.png?raw=true)
+
+produces the following hash: `befa9bfe488244c64db096522b4fad73fc01ea8c4cd0323f1cbdee81ba008271`, which [VirusTotal](https://www.virustotal.com/gui/file/befa9bfe488244c64db096522b4fad73fc01ea8c4cd0323f1cbdee81ba008271) flags as malicious, leading us to think we are on the right path.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.3-3.png?raw=true)
+
+Searching for `index="botsv2" host="kutekitten" usb` between `Thu Aug 03 17:19:07 2017 UTC` and `Thu Aug 03 19:19:07 2017 UTC` produces a manageable 52 events, which we can filter down to 30 using the `sourcetype="osquery_results"` filter.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.3-4.png?raw=true)
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.3-5.png?raw=true)
+
+Which leads us to find a `vendor_id` of `058f`, which if we plug into [the sz](https://the-sz.com/products/usbid/index.php?v=0x058f&p=&n=) leads us to `Alcor Micro Corp.`.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.3-6.png?raw=true)
+
+Answer: `Alcor Micro Corp.`
+
 ### Question 4
+
+What programming language is at least part of the malware from the question above written in?
+
+From the VirusTotal page mentioned above, we can see that it is `Perl`.
+
+Answer: `Perl`
+
 ### Question 5
+
+When was this malware first seen in the wild? Answer Guidance: YYYY-MM-DD
+
+From VirusTotal, we can see that the name of the malware is called `FruitFly` (alternatively `Quimitchin`), and searching for that will lead us to [this MalwareBytes article](https://blog.malwarebytes.com/threat-analysis/2017/01/new-mac-backdoor-using-antiquated-code/), which was posted on 2017-01-18.
+
+It isn't indicated (read: guessing backwards) when the malware was discovered, but it happened the day before.
+
+Answer: `2017-01-17`
+
 ### Question 6
+
+The malware infecting kutekitten uses dynamic DNS destinations to communicate with two C&C servers shortly after installation. What is the fully-qualified domain name (FQDN) of the first (alphabetically) of these destinations?
+
+By plugging the hash from earlier (`befa9bfe488244c64db096522b4fad73fc01ea8c4cd0323f1cbdee81ba008271`) into [Hybrid Analysis](https://www.hybrid-analysis.com/sample/befa9bfe488244c64db096522b4fad73fc01ea8c4cd0323f1cbdee81ba008271), we get the following domains contacted:
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/5.6.png?raw=true)
+
+Answer: `eidk.duckdns.org`
+
 ### Question 7
+
+From the question above, what is the fully-qualified domain name (FQDN) of the second (alphabetically) contacted C&C server?
+
+Answer: `eidk.hopto.org`
 
 ## Task 6
 
