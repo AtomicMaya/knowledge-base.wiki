@@ -84,7 +84,7 @@ The command `index="botsv2" sourcetype="stream:smtp" amber` produces the address
 
 ![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/3.3-1.png?raw=true)
 
-We can then use the command `index="botsv2" sourcetype="stream:smtp" aturing@froth.ly berkbeer.com | table _raw` to get 4 raw emails.
+We can then use the command `index="botsv2" sourcetype="stream:smtp" aturing@froth.ly berkbeer.com | table _raw` to get 4 results (in raw format).
 
 A text search for "berk" will reveal an "mberk@berkbeer.com", a search for that will reveal a "Martin Berk".
 
