@@ -2,6 +2,8 @@
 
 For this box I used the on-platform interface.
 
+Link: [Splunk 101 Room on TryHackMe](https://tryhackme.com/room/splunk101)
+
 ## Task 1
 
 ### Question 1
