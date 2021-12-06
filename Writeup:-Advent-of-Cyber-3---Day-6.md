@@ -86,5 +86,59 @@ Answer: `lfi-aoc-awesome-59aedca683fff9261263bb084880c965`
 
 ### Question 7
 
-Bonus: The current PHP configuration stores the PHP session files in /tmp. Use the LFI to call the PHP session file to get your PHP code executed. 
+Bonus: The current PHP configuration stores the PHP session files in /tmp. Use the LFI to call the PHP session file to get your PHP code executed.
 
+First, we need to discover our session ID, either by finding it among the `phpinfo` results from the previous question (search for `SESSION`) or by going to the Web Developer tools and checking storage.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-1.png?raw=true)
+
+We need two pages open:
+
+- `http://$ip/login.php`
+- `http://$ip/index.php?err=php://filter/resource=/tmp/sess_$sessid`
+
+In the first, add `<?php phpinfo(); ?>` to the login username, then press enter.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-2.png?raw=true)
+
+Then go to the second page and refresh.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-3.png?raw=true)
+
+Now. This is fun and all, but maybe we could go further? Maybe we could penetrate the box?
+
+Let us look for a PHP reverse shell program!
+
+We can use [this one](https://raw.githubusercontent.com/pentestmonkey/php-reverse-shell/master/php-reverse-shell.php) from pentestmonkey!
+
+Let's just paste it (with the correct IP) into the first page and start a netcat listener (`nc -lvnp 1234`)!
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-4.png?raw=true)
+
+And refresh the second page...
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-5.png?raw=true)
+
+And look at our listener!
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-6.png?raw=true)
+
+Well? Why isn't it working?
+
+Well, it has to do with the login field! It's putting everything on the same line! And the default `php-reverse-shell.php` is full of comments, so if it's plonking everything on the same line, then everything after that will be commented!
+
+So if we take the time to strip all the comments from the file, we can then copy that into the login form:
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-7.png?raw=true)
+
+The second page will then timeout (as expected when spawning a shell):
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-8.png?raw=true)
+
+And our listener will get some input!
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day6/7-9.png?raw=true)
+
+(This falls under the umbrella of RCE, but there are no flags on the machine, so you can just log off afterwards)
+
+Answer: `No answer needed`
