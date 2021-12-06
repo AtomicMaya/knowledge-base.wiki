@@ -2,6 +2,8 @@
 
 For this box I used Remmina on Kali Linux while connected to the TryHackMe VPN.
 
+Link: [Windows Event Logs Room on TryHackMe](https://tryhackme.com/room/windowseventlogs)
+
 ## Task 1
 
 ### Question 1
