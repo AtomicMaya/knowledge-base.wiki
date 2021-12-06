@@ -125,7 +125,7 @@ And look at our listener!
 
 Well? Why isn't it working?
 
-Well, it has to do with the login field! It's putting everything on the same line! And the default `php-reverse-shell.php` is full of comments, so if it's plonking everything on the same line, then everything after that will be commented!
+Well, it has to do with the login field! It's putting everything on the same line! And the default `php-reverse-shell.php` is full of comments, so if it's plonking everything on the same line, then everything after the first comment will end up commented!
 
 So if we take the time to strip all the comments from the file, we can then copy that into the login form:
 
