@@ -170,6 +170,8 @@ Answer: `1337`
 
 Check for DNS poisoning, what site was targeted?
 
-If we look at `C:/TMP/schtasks.backdoor.ps1`, we can see requests being made to `8.8.8.8`, which is the IP address for Google.
+Beyond what we saw in question 13, if we look at `C:/TMP/schtasks.backdoor.ps1`, we can see requests being made to `8.8.8.8`, which is the IP address for Google.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/investigating_windows/16.png?raw=true)
 
 Answer: `google.com`
