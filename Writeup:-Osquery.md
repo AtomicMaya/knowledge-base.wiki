@@ -291,7 +291,9 @@ From within Osquery, we can get the schema with the `.schema win_event_log_data`
 ![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/osquery/9.5.png?raw=true)
 
 Answer: 
-`CREATE TABLE win_event_log_data(\`time\` BIGINT, `datetime` TEXT, `source` TEXT, `provider_name` TEXT, `provider_guid` TEXT, `eventid` INTEGER, `task` INTEGER, `level` INTEGER, `keywords` BIGINT, `data` TEXT, `eid` TEXT HIDDEN);`
+```
+CREATE TABLE win_event_log_data(`time` BIGINT, `datetime` TEXT, `source` TEXT, `provider_name` TEXT, `provider_guid` TEXT, `eventid` INTEGER, `task` INTEGER, `level` INTEGER, `keywords` BIGINT, `data` TEXT, `eid` TEXT HIDDEN);`
+```
 
 ### Question 6
 
