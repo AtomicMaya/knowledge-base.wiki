@@ -320,12 +320,152 @@ Answer: `eidk.hopto.org`
 ## Task 6
 
 ### Question 1
+
+A Federal law enforcement agency reports that Taedonggang often spear phishes its victims with zip files that have to be opened with a password. What is the name of the attachment sent to Frothly by a malicious Taedonggang actor?
+
+We can run this query to find the name of the file.
+
+`index="botsv2" sourcetype="stream:smtp" *.zip`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.1.png?raw=true)
+
+Answer: `invoice.zip`
+
 ### Question 2
+
+What is the password to open the zip file?
+
+We just read through the message's content to find the password to the zip.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.2.png?raw=true)
+
+Answer: `912345678`
+
 ### Question 3
+
+The Taedonggang APT group encrypts most of their traffic with SSL. What is the "SSL Issuer" that they use for the majority of their traffic? Answer guidance: Copy the field exactly, including spaces.
+
+First, copy all of the base64 representation of the file to a text file (in my case `~/zip.b64`).
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.3-1.png?raw=true)
+
+Then, we write a bit of Python: 
+
+```py
+f = open("zip.b64")
+d = f.readlines()
+f.close()
+
+d = [a.replace("\n", "").replace(" ", "").replace("\t", "") for a in d]
+
+out = "".join(d)
+f2 = open("zip.b64.concat", "w")
+f2.write(out)
+f2.close()
+```
+
+This should produce a file named `zip.b64.concat` which looks like this:
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.3-2.png?raw=true)
+
+And then we can use the command line to produce a zip, unzip it, then get the hash for the file within!
+
+```bash
+cat zip.b64.concat | base64 --decode > invoice.zip
+unzip invoice.zip
+sha256sum invoice.doc
+```
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.3-3.png?raw=true)
+
+By plugging the hash from the file (`d8834aaa5ad6d8ee5ae71e042aca5cab960e73a6827e45339620359633608cf1`) into [Hybrid Analysis](https://www.hybrid-analysis.com/sample/d8834aaa5ad6d8ee5ae71e042aca5cab960e73a6827e45339620359633608cf1), we get the following domains contacted:
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.3-4.png?raw=true)
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.3-5.png?raw=true)
+
+Weirdly enough, address number 2 (`45.77.65.211`) is the same as for question 4.3.
+
+If we search for it in Splunk, we get the following: 
+
+`index="botsv2" sourcetype="stream:tcp" "45.77.65.211"`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.3-6.png?raw=true)
+
+Answer: `C = US`
+
 ### Question 4
+
+What unusual file (for an American company) does winsys32.dll cause to be downloaded into the Frothly environment?
+
+We can first look at `index="botsv2" winsys32.dll`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.4-1.png?raw=true)
+
+It gets loaded by `ftp.exe`, so maybe we can look at FTP streams: `index="botsv2" sourcetype="stream:ftp"`
+
+To filter it out a bit, we can limit ourselves to FTP downloads, which are the RETR method.
+
+`index="botsv2" sourcetype="stream:ftp" method=RETR`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.4-2.png?raw=true)
+
+We can see it download a weird `.hwp` file, the name of which is the answer.
+
+Answer: `나는_데이비드를_사랑한다.hwp`
+
 ### Question 5
+
+What is the first and last name of the poor innocent sap who was implicated in the metadata of the file that executed PowerShell Empire on the first victim's workstation? Answer example: John Smith
+
+If we look at the file `invoice.doc` with the `file` utility, we get some interesting information, including the name of the Author.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.5.png?raw=true)
+
+Answer: `Ryan Kovar`
+
 ### Question 6
+
+Within the document, what kind of points is mentioned if you found the text?
+
+If you were to open AnyRun link provided in the description, you would see the text mentioned.
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.6.png?raw=true)
+
+Answer: `CyberEastEgg`
+
 ### Question 7
+
+To maintain persistence in the Frothly network, Taedonggang APT configured several Scheduled Tasks to beacon back to their C2 server. What single webpage is most contacted by these Scheduled Tasks? Answer example: index.php or images.html
+
+Scheduled tasks are usually set up featuring some call to `schtasks.exe`, soo we can look at references to it in Splunk.
+
+`index="botsv2" schtasks.exe`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.7-1.png?raw=true)
+
+This produces two types of logs: Windows Events and Sysmon Logs.
+
+Let us filter on the latter: `index="botsv2" sourcetype="xmlwineventlog:microsoft-windows-sysmon/operational" schtasks.exe`
+
+If we focus around the day of the incident, we should see a Powershell command be executed:
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.7-2.png?raw=true)
+
+Within the fields is `CommandLine` which references the registry key `HKLM:\Software\Microsoft\Network debug`, which we can then query for:
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.7-3.png?raw=true)
+
+`index="botsv2" source="winregistry" "Software\\Microsoft\\Network"`
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.7-4.png?raw=true)
+
+This produces some base64 code, which we can plug into CyberChef (the weird dots can be removed with the `Remove Null Bytes` element).
+
+![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/splunk2/6.7-5.png?raw=true)
+
+This references one single php file (`process.php`) and since this event is from the same timeframe as the rest of the incident, we assume it is the correct file.
+
+Answer: `process.php`
 
 ## Task 7
 
