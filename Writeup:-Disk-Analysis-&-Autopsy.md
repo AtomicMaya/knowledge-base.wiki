@@ -1,6 +1,6 @@
 # Disk Analysis & Autopsy
 
-For this box I used the browser based remote.
+For this box I used Remmina whilst on Kali.
 
 Link: [Disk Analysis & Autopsy on TryHackMe](https://tryhackme.com/room/autopsy2ze0)
 
