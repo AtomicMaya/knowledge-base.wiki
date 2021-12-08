@@ -27,7 +27,7 @@ Use the knowledge given in AoC3 day 4 to setup and run Burp Suite proxy to inter
 
 First we open BurpSuite, activate the Proxy in Firefox, then visit the provided IP.
 
-We then try to login and intercept the request and modify it to become `username=admin&password[$ne]=beep`, then forward it accordingly.
+We then try to login and intercept the request and modify it to become `username=admin&password[$ne]=meep`, then forward it accordingly.
 
 ![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day7/2-1.png?raw=true)
 
