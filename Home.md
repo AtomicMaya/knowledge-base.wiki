@@ -2,8 +2,9 @@ Welcome to the knowledge-base wiki!
 
 ## THM Writeups
 
-- [(WIP) Disk Analysis & Autopsy]()
+- [Disk Analysis & Autopsy]()
 - [Investigating Windows](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Investigating-Windows)
+- [(WIP) MAL: Malware Introductory]()
 - [Osquery](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Osquery)
 - [Redline](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Redline)
 - [Splunk 101](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Splunk-101)
