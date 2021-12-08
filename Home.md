@@ -4,7 +4,8 @@ Welcome to the knowledge-base wiki!
 
 - [Disk Analysis & Autopsy](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Disk-Analysis-&-Autopsy)
 - [Investigating Windows](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Investigating-Windows)
-- [(WIP) MAL: Malware Introductory]()
+- [MAL: Malware Introductory](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-MAL:-Malware-Introductory)
+- [MAL: Strings](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-MAL:-Strings)
 - [Osquery](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Osquery)
 - [Redline](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Redline)
 - [Splunk 101](https://github.com/AtomicNicos/knowledge-base/wiki/Writeup:-Splunk-101)
