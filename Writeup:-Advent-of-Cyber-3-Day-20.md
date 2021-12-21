@@ -28,7 +28,7 @@ Command: `sha256sum testfile`
 
 ![](https://github.com/AtomicNicos/knowledge-base/blob/main/writeup_resources/aoc3/day20/3.png?raw=true)
 
-Answer: ``
+Answer: `2005-10-17 22:03:48`
 
 ### Question 4
 
