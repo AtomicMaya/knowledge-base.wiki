@@ -1,4 +1,4 @@
-# Advent of Cyber 4 - Day 1
+# Advent of Cyber 4 - Day 2
 
 Link: [Advent Of Cyber 4 on TryHackMe](https://tryhackme.com/room/adventofcyber4)
 
