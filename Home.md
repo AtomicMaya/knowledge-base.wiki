@@ -28,3 +28,6 @@ Welcome to the knowledge-base wiki!
   - [AoC3 - Day 19](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-3-Day-19)
   - [AoC3 - Day 20](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-3-Day-20)
   - [AoC3 - Day 21](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-3-Day-21)
+- Advent of Cyber 4 (2022)
+  - [AoC4 - Day 1](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-1)
+  - [AoC4 - Day 2](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-2)
