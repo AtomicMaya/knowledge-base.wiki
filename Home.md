@@ -31,3 +31,4 @@ Welcome to the knowledge-base wiki!
 - Advent of Cyber 4 (2022)
   - [AoC4 - Day 2](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-2)
   - [AoC4 - Day 3](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-3)
+  - [AoC4 - Day 4](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-4)
