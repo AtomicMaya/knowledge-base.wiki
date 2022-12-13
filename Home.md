@@ -36,3 +36,8 @@ Welcome to the knowledge-base wiki!
   - [AoC4 - Day 5](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-5)
   - [AoC4 - Day 6](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-6)
   - [AoC4 - Day 7](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-7)
+  - [AoC4 - Day 9](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-9)
+  - [AoC4 - Day 10](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-10)
+  - [AoC4 - Day 11](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-11)
+  - [AoC4 - Day 12](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-12)
+  - [AoC4 - Day 13](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-4-Day-13)
