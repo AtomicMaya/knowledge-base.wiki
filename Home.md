@@ -10,6 +10,7 @@ Welcome to the knowledge-base wiki!
 - [Redline](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Redline)
 - [Splunk 101](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Splunk-101)
 - [Splunk 2](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Splunk-2)
+- [Wreath](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Wreath)
 - [Windows Event Logs](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Windows-Event-Logs)
 - Advent of Cyber 3 (2021)
   - [AoC3 - Day 6](https://github.com/AtomicMaya/knowledge-base/wiki/Writeup:-Advent-of-Cyber-3-Day-6)
